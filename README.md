@@ -15,11 +15,15 @@
 - `deliverables/`：GPU 训练交接说明和验证入口。
 - `SERL_PAPER_*`、`HIL_SERL_*`：论文一致性与专家干预实验的轻量源码和报告。
 
+## 实验结果与桌面材料归档
+
+WSL 工程原路径下的 `results/` 已按一级目录制作独立归档，解压后仍是原来的 `results/...` 路径。归档说明、分卷索引和恢复命令见 [`archives/wsl/results/2026-12-27/README.md`](archives/wsl/results/2026-12-27/README.md)。桌面“小挑”中尚未被仓库或 WSL 精确覆盖的文件另见 [`archives/desktop/xiaotiao/2026-12-27/README.md`](archives/desktop/xiaotiao/2026-12-27/README.md)。大型二进制归档存放在 GitHub Release 附件中，避免改动现有源码目录结构。
+
 ## 未纳入 Git 的资产
 
-Checkpoint、Demo、Replay Buffer、训练数据集、W&B 运行目录、视频、压缩归档和大型临时复现目录没有提交到 Git。原因包括 GitHub 单文件大小限制、仓库可维护性和实验资产的敏感性。
+Checkpoint、Demo、Replay Buffer、训练数据集、W&B 运行目录、视频、压缩归档和大型临时复现目录没有作为普通 Git 文件提交。原因包括 GitHub 单文件大小限制和仓库可维护性。归档的范围和恢复方式见上方归档说明。
 
-缺失资产的位置和恢复原则见 [`docs/storage/EXCLUDED_ASSETS.md`](docs/storage/EXCLUDED_ASSETS.md)。原始权威资产当前保留在 WSL：
+未纳入普通 Git 的资产及恢复原则见 [`docs/storage/EXCLUDED_ASSETS.md`](docs/storage/EXCLUDED_ASSETS.md)。原工程路径为：
 
 ```text
 /home/makoto/flexible_line_project
@@ -40,5 +44,6 @@ Checkpoint、Demo、Replay Buffer、训练数据集、W&B 运行目录、视频�
 
 - 不要将密钥、令牌、`.env` 或本机绝对路径提交到仓库。
 - 不要覆盖唯一可运行的 Checkpoint、Demo 或 MuJoCo 资产。
-- 大型资产后续应使用独立 Release、对象存储或经确认的 Git LFS 方案管理。
+- 大型资产按归档说明从 Release 附件恢复，并在使用前校验 SHA-256。
+
 

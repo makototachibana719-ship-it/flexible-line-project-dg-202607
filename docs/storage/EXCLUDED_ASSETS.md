@@ -8,11 +8,13 @@
 
 2026-11-25 补充：`archives/vmware/2026-11-25/` 保存本次明确核验范围内的 VMware Peg 文件，含部分历史 checkpoint、Demo 和日志，并附逐文件 SHA-256 清单。以下排除规则仍适用于归档之外的资产；不能据此认为其他工艺、当前 WSL 实验数据或共享运行环境已完整上传。
 
-## 权威存储位置
+## 原始工程路径与归档位置
 
 ```text
 /home/makoto/flexible_line_project
 ```
+
+2026-12-27 的 `results/` 快照及逐文件校验清单见 [`archives/wsl/results/2026-12-27/README.md`](../../archives/wsl/results/2026-12-27/README.md)。大文件保存在 GitHub Release 附件，而不是普通 Git 历史。此快照只覆盖清单所列的文件；新实验输出必须另行归档。
 
 ## 未提交类别
 
@@ -27,6 +29,8 @@
 | 视频 | `*.mp4` 等 | 使用发布附件或对象存储 |
 | 临时复现沙盒 | `results/reproduction/` | 包含完整项目副本，体积过大 |
 
+上表表示这些内容不在源码 Git 树中。归档后应按 Release 附件清单核验，再从原路径恢复；GitHub 上的 VMware 历史备份不能代替当前 WSL `results/` 快照。
+
 ## 恢复约束
 
 1. 根据 `PROJECT_STATUS.md`、`TASKS.md` 和相应报告确定需要的精确资产版本。
@@ -35,4 +39,5 @@
 4. Checkpoint 存在不代表策略通过独立评测。
 
 `EXCLUDED_LARGE_FILES.csv` 记录源工程中大于 10 MiB 的文件路径和大小，供迁移到 Release、对象存储或 Git LFS 前审查。
+
 
