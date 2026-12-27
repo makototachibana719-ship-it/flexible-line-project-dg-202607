@@ -40,7 +40,15 @@ Release：[results-archive-2026-12-27](https://github.com/makototachibana719-shi
 
 ## 恢复
 
-下载 Release 的全部附件，先运行 `sha256sum -c ARCHIVE_SHA256SUMS.txt`。有分卷的分类先按编号拼接，例如：
+下载 Release 的全部附件。其中两个附件为避免 GitHub 上传时的同名处理错误，使用了日期后缀：`results_cable_demo_20261227.tar.gz` 和 `results_diagnostics_20261227.tar.gz`。它们的 SHA-256 与上表及 `ARCHIVE_SHA256SUMS.txt` 中相应原文件名的值完全相同，包内路径也不变。校验前先将下载文件改回原名：
+
+```bash
+mv results_cable_demo_20261227.tar.gz results_cable_demo.tar.gz
+mv results_diagnostics_20261227.tar.gz results_diagnostics.tar.gz
+sha256sum -c ARCHIVE_SHA256SUMS.txt
+```
+
+有分卷的分类先按编号拼接，例如：
 
 ```bash
 cat results_training.tar.gz.part-* > results_training.tar.gz
